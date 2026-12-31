@@ -83,6 +83,8 @@ namespace CS1ProceduralObjects
         private const int Rough = 0x10000, Fine = 0x20000, MostOnHill = 300;
 
         private readonly ICatalog _catalog;
+        /// <summary>Asked once for each city, because the mouse needs it in every frame.</summary>
+        private readonly bool _hasProps = Standing.HasProps;
         private readonly Dictionary<PropInfo, Shape> _shapes = new Dictionary<PropInfo, Shape>();
         /// <summary>By the number that the game has given the kind of prop, because every prop near the line asks for it in every frame.</summary>
         private Ball[] _balls = new Ball[0];
@@ -112,7 +114,7 @@ namespace CS1ProceduralObjects
             _solid = _beside = _flat = new Best();
             _dragged = _source = null;
             _painted = false;
-            if (props && Singleton<PropManager>.exists) LookAtProps();
+            if (props && _hasProps) LookAtProps();
             float inFront = far + (ours > 0f ? -NearerProp : AtGround);
             Best prop = _solid.Number != 0 && _solid.At < inFront ? _solid : _beside.Number != 0 && (ours == 0f || _beside.Reach < ours) ? _beside : new Best();
 

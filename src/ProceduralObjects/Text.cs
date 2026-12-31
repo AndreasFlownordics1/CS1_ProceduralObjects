@@ -71,6 +71,7 @@ namespace CS1ProceduralObjects
         /// <summary>In the order of <see cref="Sort"/>.</summary>
         public static readonly string[] Sorts = { "Props", "Buildings", "Decals", "Surfaces", "Walls and boxes" };
         public const string TakeHelp = "Click to leave these out, or to take them in again. It also counts for a frame.";
+        public const string PropsElsewhere = "Another mod keeps the props of this city in a list of its own, so they cannot be chosen here. Extended Managers Library does that, and Prop Anarchy needs it.";
         public const string Groups = "Groups";
         public static readonly string[] GroupWays = { "Whole", "One by one" };
         public static readonly string[] GroupWaysHelp = { "A click chooses everything in the group. A second click chooses only the one you point at.", "A click chooses only the one you point at, also when it is in a group." };
@@ -172,7 +173,7 @@ namespace CS1ProceduralObjects
         // Corners, edges and sides
         public static readonly string[] Grasps = { "Whole thing", "Corners", "Cage" };
         public static readonly string[] GraspsHelp = { "Makes it larger or smaller by its sides.", "Lets you pull its own corners, edges and sides, and give it any shape.", "Puts a cage around it. Everything in the cage follows when you pull the cage." };
-        public const string CornersHelp = "Pull a corner, an edge or a side in the city. A corner or an edge goes along one direction. Hold Ctrl to pull it freely. Click to choose it, or drag a frame around several.", CageHelp = "Pull a corner, an edge or a side of the cage. Everything in it follows.";
+        public const string CornersHelp = "Pull a corner, an edge or a side. Corners and edges go along one direction, or freely with Ctrl. Click to choose one, or drag a frame around several.", CageHelp = "Pull a corner, an edge or a side of the cage. Everything in it follows.";
         public static readonly string[] PullHolds = { "Drag to pull this corner along one direction. Hold Ctrl to pull it freely. It sticks to other corners.", "Drag to pull this edge along one direction. Hold Ctrl to pull it freely. It sticks to other corners.", "Drag to pull this side out or push it in." };
         public const string PullFlat = "Drag to pull it along one direction on the ground. Hold Ctrl to pull it freely.", DragCorners = "Drag to move what is chosen along the ground.", FrameCorners = "Let go to choose all corners in the frame.";
         public const string AltCorner = "in and out", AltWall = "sideways", CtrlFreely = "freely", DragCornerFrame = "choose a frame";

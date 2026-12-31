@@ -32,6 +32,9 @@ namespace CS1ProceduralObjects
         /// <summary>A corner or an edge goes along one of the three directions, until Ctrl lets it go freely. Then the direction is chosen from the first pull.</summary>
         private bool _snaps, _locked, _free, _alongNormal;
         private int _foundShape = -1;
+        private bool _foundCtrl;
+        /// <summary>The chosen corner or edge below the arrow at the mouse. Ctrl lets it go freely, also when the arrow is already pulled.</summary>
+        private Hold _underArrow;
 
         // Pointing
 
@@ -39,15 +42,18 @@ namespace CS1ProceduralObjects
         private void FindHold(bool over)
         {
             _hold = Hold.Nothing;
+            _foundCtrl = Ctrl;
             if (over)
             {
                 // The front of a cage is before everything in it, and a painting can lie a little below the ground.
                 bool own = _under != null && E.IsChosen(_under);
                 _hold = _handles.HoldUnder(_overlay, _mouse, _ray, own ? float.MaxValue : Vector3.Distance(_ray.origin, _grip) * 1.002f + 0.05f, out _holdNumber, out _holdAt);
             }
-            // An arrow can be taken anywhere along it, and a corner only in one place.
-            if (_hold == Hold.Corner && _handles.Hovered != Handles.None && !Shaper.Has(_hold, _holdNumber)) _handles.Hovered = Handles.None;
+            // An arrow can be taken anywhere along it, and a corner only in one place. Ctrl is for corners and edges, and no arrow needs it.
+            bool snaps = _hold == Hold.Corner || _hold == Hold.Edge, chosen = snaps && Shaper.Has(_hold, _holdNumber);
+            if (snaps && _foundCtrl || _hold == Hold.Corner && !chosen) _handles.Hovered = Handles.None;
             bool handle = _handles.Hovered != Handles.None, free = !handle && _hold == Hold.Nothing;
+            _underArrow = handle && chosen ? _hold : Hold.Nothing;
             if (handle) _hold = Hold.Nothing;
             _handles.PointedHold = _hold;
             _handles.PointedNumber = _holdNumber;
@@ -80,6 +86,15 @@ namespace CS1ProceduralObjects
             _handles.Hovered = Handles.None;
             FindHold(true);
             if (_hold != Hold.Nothing) ClickHold();
+        }
+
+        /// <summary>Ctrl has come while the arrow over a chosen corner or edge is pulled. The player means what lies below it, so that is pulled from where it was.</summary>
+        private void PullThrough()
+        {
+            if (E.IsBusy) E.Cancel();
+            Shaper.Look();
+            _hold = _underArrow;
+            BeginShape();
         }
 
         /// <summary>What the keys and sliders have begun is finished before something is taken hold of. After that a corner can have another number.</summary>

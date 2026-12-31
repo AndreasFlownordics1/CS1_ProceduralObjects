@@ -97,14 +97,25 @@ namespace CS1ProceduralObjects
 
         private static float ScaleBy(ref Randomizer dice, PropInfo info) { return info.m_minScale + dice.Int32(10000u) * (info.m_maxScale - info.m_minScale) * 0.0001f; }
 
-        public static Standing Prop(ushort number) { return new Standing(number, Singleton<PropManager>.instance.m_props.m_buffer[number]); }
+        /// <summary>
+        /// Whether the game keeps the props of this city itself. Extended Managers Library, which Prop Anarchy needs, takes the game's list away
+        /// before a city opens and has one of its own. We leave props alone then.
+        /// </summary>
+        internal static bool HasProps { get { return Singleton<PropManager>.exists && Singleton<PropManager>.instance.m_props != null; } }
+
+        /// <summary>The prop with this number, or null when there is none.</summary>
+        public static Standing Prop(ushort number)
+        {
+            if (!HasProps) return null;
+            PropInstance p = Singleton<PropManager>.instance.m_props.m_buffer[number];
+            return (p.m_flags & (Created | Deleted)) == Created ? new Standing(number, p) : null;
+        }
 
         /// <summary>A prop or building that another mod is about to take away, or null when it is something else that has this number.</summary>
         public static Standing Going(InstanceID number, PrefabInfo info)
         {
-            Standing s = null;
-            if (number.Prop != 0 && (Singleton<PropManager>.instance.m_props.m_buffer[number.Prop].m_flags & (Created | Deleted)) == Created) s = Prop(number.Prop);
-            else if (number.Building != 0 && (Singleton<BuildingManager>.instance.m_buildings.m_buffer[number.Building].m_flags & (Building.Flags.Created | Building.Flags.Deleted)) == Building.Flags.Created) s = Whole(number.Building);
+            Standing s = number.Prop == 0 ? null : Prop(number.Prop);
+            if (number.Building != 0 && (Singleton<BuildingManager>.instance.m_buildings.m_buffer[number.Building].m_flags & (Building.Flags.Created | Building.Flags.Deleted)) == Building.Flags.Created) s = Whole(number.Building);
             if (s == null || s._number != number.Prop + number.Building || s._info != info) return null;
             s._goes = s._byOthers = true;
             return s;

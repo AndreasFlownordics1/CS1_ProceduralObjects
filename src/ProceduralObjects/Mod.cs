@@ -4,7 +4,7 @@ using ColossalFramework;
 using ICities;
 
 [assembly: AssemblyTitle("CS1_ProceduralObjects")]
-[assembly: AssemblyVersion("0.9.1." + CS1ProceduralObjects.Mod.Copy)]
+[assembly: AssemblyVersion("0.9.2." + CS1ProceduralObjects.Mod.Copy)]
 
 namespace CS1ProceduralObjects
 {

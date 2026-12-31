@@ -8,7 +8,7 @@ A mod for Cities: Skylines 1 that reshapes any prop or building. Stretch it, tip
 
 ## What is here
 
-This is the source code of version 0.9.1, the same that comes with the mod on the Workshop.
+This is the source code of version 0.9.2, the same that comes with the mod on the Workshop.
 
 | Folder | What it holds |
 | --- | --- |

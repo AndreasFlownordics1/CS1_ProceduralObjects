@@ -102,7 +102,7 @@ namespace CS1ProceduralObjects
             Part line = AddFold(v, FoldGap, TakeFold, Text.CanBeClicked, Text.CanBeClickedHelp, delegate { string not = LeftOut(); return not == null ? Text.Everything : string.Format(Text.NotThese, not); });
             v.Refresh.Add(delegate { line.Value.textColor = LeftOut() == null ? UiKit.Soft : UiKit.Accent; });
             Func<bool> open = IsOpened(TakeFold);
-            AddChips(v, FoldGap, Text.OfTheGame, new string[] { Text.Sorts[0], Text.Sorts[1] }, new string[] { Text.TakeHelp, Text.TakeHelp }, delegate(int i) { return i == 0 ? S.TakeProps : S.TakeBuildings; },
+            AddChips(v, FoldGap, Text.OfTheGame, new string[] { Text.Sorts[0], Text.Sorts[1] }, new string[] { Standing.HasProps ? Text.TakeHelp : Text.PropsElsewhere, Text.TakeHelp }, delegate(int i) { return i == 0 ? S.TakeProps && Standing.HasProps : S.TakeBuildings; },
                 delegate(int i, bool on) { if (i == 0) S.TakeProps = on; else S.TakeBuildings = on; _studio.SaveSoon(); }, open);
             Chips(v, Between, Text.Objects, 0, 2, open);
             Chips(v, CardGap, null, 2, 2, open);
@@ -122,7 +122,7 @@ namespace CS1ProceduralObjects
         {
             List<string> not = new List<string>();
             for (int i = 0; i < Settings.SortCount; i++) if (!_studio.Takes((Sort)i)) not.Add(Text.Sorts[i].ToLowerInvariant());
-            if (!S.TakeProps) not.Add(Text.PropsOfGame);
+            if (!S.TakeProps || !Standing.HasProps) not.Add(Text.PropsOfGame);
             if (!S.TakeBuildings) not.Add(Text.BuildingsOfGame);
             return not.Count == 0 ? null : string.Join(", ", not.ToArray());
         }

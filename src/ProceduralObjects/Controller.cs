@@ -78,6 +78,7 @@ namespace CS1ProceduralObjects
             Assets.Look();
             if (City.Record != null && City.Record.Objects.Count > 0) Show();
             if (City.Record != null && City.Record.Problem == null) Studio = new Studio(this, City.Record);
+            if (!Standing.HasProps) Log.Write("Another mod keeps the props of this city in a list of its own, as Extended Managers Library does for Prop Anarchy. The props of the game are left alone.");
             MeetOthers();
             _tell = Missing != null && Missing.Things.Count > 0 && !Settings.See(City.Name ?? "", Missing.Mark) && Settings.TellMissing;
             if (_tell) SaveSoon();

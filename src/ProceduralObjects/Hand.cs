@@ -255,7 +255,7 @@ namespace CS1ProceduralObjects
         {
             FollowPointed();
             // Nothing is different as long as the mouse, the camera and the objects are where they were.
-            if (_found && over && _foundAt == _mouse && _eye == _ray.origin && _look == _ray.direction && _foundIn == E.Version && _foundPen == Pen.Version && _foundShape == Shaper.Version && _foundOn == _studio.Panel.Page && !HaveMoved) return;
+            if (_found && over && _foundAt == _mouse && _eye == _ray.origin && _look == _ray.direction && _foundIn == E.Version && _foundPen == Pen.Version && _foundShape == Shaper.Version && _foundOn == _studio.Panel.Page && !HaveMoved && (!Shaper.IsOn || _foundCtrl == Ctrl)) return;
             _found = over;
             _foundPen = Pen.Version;
             _foundShape = Shaper.Version;
@@ -504,6 +504,7 @@ namespace CS1ProceduralObjects
                 else if (!_byRight) { _work = Work.Frame; _studio.Panel.Hovered = Text.FrameHelp; }
                 else return;
             }
+            if (_work == Work.Arrow && Shaper.IsOn && _underArrow != Hold.Nothing && Ctrl) PullThrough();
             switch (_work)
             {
                 case Work.Move: Move(); break;

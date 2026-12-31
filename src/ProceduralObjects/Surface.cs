@@ -32,7 +32,7 @@ namespace CS1ProceduralObjects
             _end = far;
             _solid = _beside = _flat = new Best();
             _house = 0;
-            if (Singleton<PropManager>.exists) LookAtProps();
+            if (_hasProps) LookAtProps();
             if (_solid.Number != 0) far = Mathf.Min(far, _solid.At);
             if (_flat.Number != 0) far = Mathf.Min(far, _flat.At);
             if (!painted && Singleton<BuildingManager>.exists) far = Roof(line, far);
@@ -45,7 +45,7 @@ namespace CS1ProceduralObjects
         public void Corners(Ray line, Vector3? at, float wide, List<Vector3> found)
         {
             ushort number = _solid.Number != 0 ? _solid.Number : _flat.Number != 0 ? _flat.Number : _beside.Number;
-            if (number != 0 && Singleton<PropManager>.exists)
+            if (number != 0)
             {
                 PropInstance p = Singleton<PropManager>.instance.m_props.m_buffer[number];
                 if (p.Info != null)
