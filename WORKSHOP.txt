@@ -1,0 +1,57 @@
+Title
+-----
+CS1_ProceduralObjects
+
+Description (everything below this line, in the Workshop's own markup)
+-----
+[h1]Reshape, paint and write on any prop or building[/h1]
+
+Click a prop in your city and drag it. Stretch it, tip it over, put your own picture on it, or write on it. Your things are saved with the city.
+
+[h1]Do you come from the old Procedural Objects?[/h1]
+Turn the old one off, turn this one on, and load your city from the main menu. Your objects are there, with their pictures, texts, groups and layers. The city stays in the same form, so the old mod can still read it. The first time this mod changes such a city, it puts a copy of the old data in a folder on your computer.
+
+[h1]How to begin[/h1]
+[list]
+[*]Press Ctrl + P, or the button Objects at the top of the screen.
+[*]Click something in the city and drag it. The right button turns it.
+[*]With nothing chosen, the panel makes a wall, a floor, a box or a sign.
+[*]While you place a prop, building or decal, also from Find It, press Shift + P to make an object of it.
+[*]Ctrl + Z takes back whatever you did, also a deletion.
+[/list]
+The bottom of the panel says what the mouse and the keys do right where the mouse is.
+
+[h1]What you can do[/h1]
+[list]
+[*]Move, turn and stretch with the mouse, the arrow keys, sliders or exact numbers.
+[*]Pull single corners, edges and sides, or put a cage around several things and bend them together.
+[*]Drag a fence over a hill and it follows the ground. A boat goes with the waves, and a lit sign shines at night, as they did before you took them.
+[*]Lay a fence, a slab or a decal on a slope, a roof or a wall.
+[*]Draw a new outline for asphalt, grass, floors and slabs by clicking its corners.
+[*]Use your own PNG pictures, and the picture packs you subscribe to.
+[*]Write signs in any font on your computer, with planes, buses and arrows among the letters.
+[*]Let things move by themselves, such as an elevator, a gate or a mill.
+[*]Make rows, stairs and circles, line things up, and make each of them a little different.
+[*]Put things in groups and layers, measure distances and angles, and see what your objects cost.
+[*]Keep things for other cities, and take a shape to Blender and back.
+[/list]
+
+[h1]Good to know[/h1]
+[list]
+[*]It needs no other mod. Move It and Find It work with the objects as they did with the old one.
+[*]Prop Anarchy needs Extended Managers Library, which keeps the props of the city in a list of its own. With it, a prop that already stands in the city cannot be chosen. You can still make an object of one while you place it, with Shift + P.
+[*]A building of the city cannot be changed where it stands. The panel makes a free copy of it, and nobody lives or works in a free one.
+[*]When an asset, a picture or a font is not on your computer, a list says which, how many objects use it and where to get it. An asset that is turned off can be turned on there. Those objects stay in the city, and you see them again when you have it.
+[*]Others need this mod and the same assets to see your objects. "Share the city" in the panel makes that list for you, and puts your own pictures and fonts in one folder.
+[*]You can change every key and turn off every function in the options.
+[*]Mods that add behavior to the old one, called modules, do not work here. What they have stored stays in the city. Back and forth and turning are part of this mod.
+[/list]
+
+[h1]If something goes wrong[/h1]
+Write what you did and what happened. The game's log, output_log.txt in the folder Cities_Data, has lines with [CS1_ProceduralObjects] in them. Copy only those, and the lines right below them that begin with "at". Other lines can have codes for your login in them.
+If you want help, or you have an idea, write on [url=https://discord.gg/kJfGfsczhc]Discord[/url].
+
+[h1]Thanks[/h1]
+The idea comes from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1094334744]Procedural Objects[/url] by Simon Ryr. The code, the windows and the shapes here are new.
+
+Source Code: https://github.com/AndreasFlownordics1/CS1_ProceduralObjects

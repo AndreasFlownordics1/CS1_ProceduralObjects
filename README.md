@@ -4,7 +4,7 @@ A mod for Cities: Skylines 1 that reshapes any prop or building. Stretch it, tip
 
 [Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863072916)
 
-![ProceduralObjects](picture.png)
+![ProceduralObjects](workshop/PreviewImage.png)
 
 ## What is here
 
@@ -14,6 +14,8 @@ This is the source code of version 0.9.2, the same that comes with the mod on th
 | --- | --- |
 | `src/ProceduralObjects` | The mod, in C# 3 |
 | `src/Names` | A small second file with the names that Move It and Find It look for |
+| `tests` | What checks the mod, run by `test.ps1`. Some of it plays the mod in Unity and needs more than the game |
+| `workshop` | What belongs to the Workshop page. `WORKSHOP.txt` has the text of the page |
 
 Almost every file begins by telling what it is for. Good places to start: `Controller.cs` ties the parts together, `Hand.cs` and `Handles.cs` are what the mouse does, `Drawing.cs` shows the objects, and `Api.cs` is for other mods.
 

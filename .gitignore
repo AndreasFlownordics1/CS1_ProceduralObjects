@@ -1,1 +1,18 @@
 bin/
+__pycache__/
+# Notes and files for the author
+NOTES.md
+workshop/source-code.txt
+old/
+CS1_ProceduralObjects-prompt.md
+research/findings.md
+research/functions.md
+research/missing-packages.md
+research/packages-to-keep.md
+research/measurements/old-cities.json
+research/probe/
+workshop/1-move.jpg
+workshop/2-text.jpg
+workshop/PreviewImage-old.png
+workshop/ui-move.png
+workshop/ui-text.png
